@@ -1,0 +1,29 @@
+.oldal{
+    padding-top: 10px;
+    width: 500px;
+    margin: auto;
+    background-color: beige;
+    box-shadow: 5px 5px 5px #0AA21E;
+}
+img{
+    width: 150px;
+    height: 150px;
+}
+.vontainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    width: 600px;
+    margin: auto;
+    text-align: center;
+}
+h1, h2,  h3{
+    color: #0AA21E;
+}
+.pont{
+    color: red;
+    text-shadow: 2px 2px 2px;
+}
