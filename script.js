@@ -1,32 +1,69 @@
 let jatekospontok = 0
 let geppontok = 0
 
-let jatekos1 = ""
-let jatekos2 = ""
-
-const { captureOwnerStack } = require("react")
 
 function ellenorzes(){
-    const nameid = document.getElementById("name")
-    const emailid = document.getElementById("email")
+   
+    const nameid = document.getElementById("name").value
+    const emailid = document.getElementById("email").value
+
+    const jatekos1 = document.getElementById("username1").value
+    const jatekos2 = document.getElementById("username2").value
+
+    const jatek1kiiras = document.getElementById("jatek1name")
+    const jatek2kiiras = document.getElementById("jatek2name")
 
 
     let namearray = []
+    let emailarray = []
     for(let i = 0; i < nameid.length; i++)
     {
-        namearray[i] = nameid[i]
+        namearray.push(nameid[i])
     }
-    if(namearray.length > 8 || namearray.length < 20)
+    let kukacvan = false
+    let pontvan = false
+    let pontvoltkesobb = false
+    
+    for(let i = 0; i < emailid.length; i++)
+    {
+        emailarray.push(emailid[i])
+    }    
+
+    for(let i = 0; i < emailarray.length; i++)
+    {
+        if(emailarray[i] == "@")
         {
-        alert("sikeres!")
-        console.log(namearray.length)
+            kukacvan = true
+            pontvoltkesobb = false
+        }
+        if(emailarray[i] == ".")
+        {
+            pontvan = true
+            pontvoltkesobb = true
+        }
+    }
+
+    if(namearray.length > 8 && namearray.length < 20)
+    {
+        if(pontvan == true && kukacvan == true && pontvoltkesobb == true)
+        {
+            console.log("siker")
+            console.log(jatekos1, jatekos2)
+            jatek1kiiras.innerHTML = jatekos1
+            jatek2kiiras.innerHTML = jatekos2
         }
         else
         {
-        alert("A megadott név nem 8 és 20 karakter között van!")
+            alert("A megadott email nem megfelelő formátumú!")
+            console.log(kukacvan)
+            console.log(pontvan)
+            console.log(pontvoltkesobb)
         }
-
-
+    }
+    else
+    {
+        alert("A megadott név nem 8 és 20 karakter között van!")
+    }
 }
 
 function jatszas(elem){
@@ -96,6 +133,7 @@ function jatszas(elem){
         geppontok++
         geppontid.innerHTML= geppontok
     }
+
     console.log(`Játékos választás: ${elem}, gép választása: ${gepvalasztas}`)
     console.log(`Játékospontok: ${jatekospontok}, Géppontok: ${geppontok}`)
 }

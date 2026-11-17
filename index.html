@@ -12,11 +12,15 @@
         <legend>Bejelentkezés</legend>
         
         <form action="">
+            <label for="jatekos1">Adja meg az első játékos nevét:</label><br>
+            <input type="text" id="username1" name="username" value="Játékos1"><br>
+            <label for="jatekos1">Adja meg az második játékos nevét:</label><br>
+            <input type="text" id="username2" name="username" value="Játékos2"><br>
             <label for="name">Adja meg a nevét</label><br>
             <input type="text" id="name" name="name" value="Név"><br>
             <label for="email">Adja meg az email címét</label><br>
             <input type="text" id="email" name="email" value="E-mail cím"><br>
-            <button id="kuldesbtn" onclick="ellenorzes()">Küldés</button>
+            <button id="kuldesbtn" type="button" onclick="ellenorzes()">Küldés</button>
         </form>
     </fieldset>
     </div>
@@ -32,9 +36,9 @@
         <h2>Gép választ</h2>
         <img src="ollo.png" id="gepvalasztasid" alt="Olló">
         <h1>Eredmény: Te nyertél!</h1>
-        <h3>Te pontod</h3>
+        <h3 id="jatek1name">Te pontod</h3>
         <h3 id="teidpont">0</h3>
-        <h3>Gép pontja</h3>
+        <h3 id="jatek2name">Gép pontja</h3>
         <h3 id="gepidpont">0</h3>
     </div>
     <script src="script.js"></script>
