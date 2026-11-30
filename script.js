@@ -7,64 +7,49 @@ let globaljatekos2 = "";
 const hibauz = document.getElementById("hibap")
 const kinyertuz = document.getElementById("kinyert")
 
-function ellenorzes(){
-   
-    const nameid = document.getElementById("name").value
-    const emailid = document.getElementById("email").value
+function ellenorzes() {
 
-    const jatekos1 = document.getElementById("username1").value
-    const jatekos2 = document.getElementById("username2").value
+    const nameid = document.getElementById("name").value;
+    const emailid = document.getElementById("email").value;
 
-    let namearray = []
-    let emailarray = []
-    for(let i = 0; i < nameid.length; i++)
-    {
-        namearray.push(nameid[i])
-    }
-    let kukacvan = false
-    let pontvan = false
-    let pontvoltkesobb = false
-    
-    for(let i = 0; i < emailid.length; i++)
-    {
-        emailarray.push(emailid[i])
-    }    
+    const jatekos1 = document.getElementById("username1").value;
+    const jatekos2 = document.getElementById("username2").value;
 
-    for(let i = 0; i < emailarray.length; i++)
-    {
-        if(emailarray[i] == "@")
-        {
-            kukacvan = true
-            pontvoltkesobb = false
+    let nevkarkaterek = /^[áéíóöőúüűa-zA-ZÁÉÍÓÖŐÚÜŰ]{8,20}$/;
+    let emailkarakterek = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+    if (nevkarkaterek.test(nameid)) {
+
+        if (emailkarakterek.test(emailid)) {
+
+            hibauz.innerHTML =
+                `Sikeres bejelentkezés! A te neved: ${jatekos1}, a gép neve ${jatekos2}`;
+
+            document.getElementById("jatek1name").innerHTML = jatekos1;
+            document.getElementById("jatek2name").innerHTML = jatekos2;
+
+            document.getElementById("urlapid").style.display = "none";
+            document.querySelector(".oldal").style.display = "block";
+
+            globaljatekos1 = jatekos1;
+            globaljatekos2 = jatekos2;
+
+        } else {
+
+            hibauz.innerHTML =
+                "A megadott email nem megfelelő formátumú!";
+
         }
-        if(emailarray[i] == ".")
-        {
-            pontvan = true
-            pontvoltkesobb = true
-        }
-    }
-
- if (namearray.length > 6 && namearray.length < 20) {
-    if (pontvan == true && kukacvan == true && pontvoltkesobb == true) {
-
-        hibauz.innerHTML = `Sikeres bejelentkezés! A te neved: ${jatekos1}, a gép neve ${jatekos2}`;
-
-        document.getElementById("jatek1name").innerHTML = jatekos1;
-        document.getElementById("jatek2name").innerHTML = jatekos2;
-
-        document.getElementById("urlapid").style.display = "none";
-        document.querySelector(".oldal").style.display = "block";
-
-        globaljatekos1 = jatekos1;
-        globaljatekos2 = jatekos2;
 
     } else {
-        hibauz.innerHTML = "A megadott email nem megfelelő formátumú!";
+
+        hibauz.innerHTML =
+            "A név minimum 8 és max. 20 betűből állhat!";
+
     }
-} else {
-    hibauz.innerHTML = "A megadott név nem 8 és 20 karakter között van!";
 }
-}
+
 
 function jatszas(elem){
     let rnd = Math.floor(Math.random() * 3)
@@ -90,12 +75,12 @@ function jatszas(elem){
         }
         else if(gepvalasztas == "papir")
         {
-            eredmeny = "Gép nyert!"
+            eredmeny = `${globaljatekos2} nyert!`
             kiiras.innerHTML = eredmeny;
         }
         else
         {
-            eredmeny = "Játékos nyert!"
+            eredmeny = `${globaljatekos1} nyert!`
             kiiras.innerHTML = eredmeny;
         }
     }
@@ -108,12 +93,12 @@ function jatszas(elem){
         }
         else if(gepvalasztas == "ollo")
         {
-            eredmeny = "Gép nyert!"
+            eredmeny = `${globaljatekos2} nyert!`
             kiiras.innerHTML = eredmeny;
         }
         else
         {
-            eredmeny = "Játékos nyert!"
+            eredmeny = `${globaljatekos1} nyert!`
             kiiras.innerHTML = eredmeny;
         }
     }
@@ -126,29 +111,31 @@ function jatszas(elem){
         }
         else if(gepvalasztas == "ko")
         {
-            eredmeny = "Gép nyert!"
+            eredmeny = `${globaljatekos2} nyert!`
             kiiras.innerHTML = eredmeny;
         }
         else
         {
-            eredmeny = "Játékos nyert!"
+            eredmeny = `${globaljatekos1} nyert!`
             kiiras.innerHTML = eredmeny;
         }
     }
 
-    if (eredmeny == "Játékos nyert!"){
+    if (eredmeny == `${globaljatekos1} nyert!`){
         jatekospontok++
         tepontid.innerHTML = jatekospontok
         if(jatekospontok == 10){
             document.querySelector(".nyert").style.display = "block";
+            document.getElementById(".eltunteto").style.display = "none";
             kinyertuz.innerHTML = `${globaljatekos1} nyert! Szeretné újrakezdeni?`
         }
     }
-    else if(eredmeny == "Gép nyert!"){
+    else if(eredmeny == `${globaljatekos2} nyert!`){
         geppontok++
         geppontid.innerHTML= geppontok
         if(geppontok == 10){
             document.querySelector(".nyert").style.display = "block";
+                document.querySelector(".eltunteto").style.display = "none";
             kinyertuz.innerHTML = `${globaljatekos2} nyert! Szeretné újrakezdeni?`
         }
     }
@@ -158,6 +145,7 @@ function jatszas(elem){
     console.log(`Játékospontok: ${jatekospontok}, Géppontok: ${geppontok}`)
 }
 function ujJatek() {
+    document.querySelector(".eltunteto").style.display = "block";
     document.querySelector(".nyert").style.display = "none";
     jatekospontok = 0;
     geppontok = 0;

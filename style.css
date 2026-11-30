@@ -40,3 +40,7 @@ fieldset{
 .nyert{
     display: none;
 }
+
+#gepvalasztasid:hover{
+    border:none;
+}
