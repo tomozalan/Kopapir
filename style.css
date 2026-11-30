@@ -4,6 +4,7 @@
     margin: auto;
     box-shadow: 5px 5px 5px #0AA21E;
     background-color: white;
+    display: none;
 }
 img{
     width: 150px;
@@ -34,4 +35,8 @@ img:hover{
 }
 fieldset{
     text-align: left;
+}
+
+.nyert{
+    display: none;
 }

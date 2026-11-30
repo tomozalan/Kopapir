@@ -1,6 +1,11 @@
 let jatekospontok = 0
 let geppontok = 0
 
+let globaljatekos1 = "";
+let globaljatekos2 = "";
+
+const hibauz = document.getElementById("hibap")
+const kinyertuz = document.getElementById("kinyert")
 
 function ellenorzes(){
    
@@ -9,10 +14,6 @@ function ellenorzes(){
 
     const jatekos1 = document.getElementById("username1").value
     const jatekos2 = document.getElementById("username2").value
-
-    const jatek1kiiras = document.getElementById("jatek1name")
-    const jatek2kiiras = document.getElementById("jatek2name")
-
 
     let namearray = []
     let emailarray = []
@@ -43,27 +44,26 @@ function ellenorzes(){
         }
     }
 
-    if(namearray.length > 8 && namearray.length < 20)
-    {
-        if(pontvan == true && kukacvan == true && pontvoltkesobb == true)
-        {
-            console.log("siker")
-            console.log(jatekos1, jatekos2)
-            jatek1kiiras.innerHTML = jatekos1
-            jatek2kiiras.innerHTML = jatekos2
-        }
-        else
-        {
-            alert("A megadott email nem megfelelő formátumú!")
-            console.log(kukacvan)
-            console.log(pontvan)
-            console.log(pontvoltkesobb)
-        }
+ if (namearray.length > 6 && namearray.length < 20) {
+    if (pontvan == true && kukacvan == true && pontvoltkesobb == true) {
+
+        hibauz.innerHTML = `Sikeres bejelentkezés! A te neved: ${jatekos1}, a gép neve ${jatekos2}`;
+
+        document.getElementById("jatek1name").innerHTML = jatekos1;
+        document.getElementById("jatek2name").innerHTML = jatekos2;
+
+        document.getElementById("urlapid").style.display = "none";
+        document.querySelector(".oldal").style.display = "block";
+
+        globaljatekos1 = jatekos1;
+        globaljatekos2 = jatekos2;
+
+    } else {
+        hibauz.innerHTML = "A megadott email nem megfelelő formátumú!";
     }
-    else
-    {
-        alert("A megadott név nem 8 és 20 karakter között van!")
-    }
+} else {
+    hibauz.innerHTML = "A megadott név nem 8 és 20 karakter között van!";
+}
 }
 
 function jatszas(elem){
@@ -78,20 +78,25 @@ function jatszas(elem){
     const geppontid=document.getElementById("gepidpont")
     const tepontid=document.getElementById("teidpont")
 
+    const kiiras = document.getElementById("eredmeny")
+
     let eredmeny
     if(elem == "ko")
     {
         if(gepvalasztas == "ko")
         {
             eredmeny = "Döntetlen!"
+            kiiras.innerHTML = eredmeny;
         }
         else if(gepvalasztas == "papir")
         {
             eredmeny = "Gép nyert!"
+            kiiras.innerHTML = eredmeny;
         }
         else
         {
             eredmeny = "Játékos nyert!"
+            kiiras.innerHTML = eredmeny;
         }
     }
     else if(elem == "papir")
@@ -99,14 +104,17 @@ function jatszas(elem){
         if(gepvalasztas == "papir")
         {
             eredmeny = "Döntetlen!"
+            kiiras.innerHTML = eredmeny;
         }
         else if(gepvalasztas == "ollo")
         {
             eredmeny = "Gép nyert!"
+            kiiras.innerHTML = eredmeny;
         }
         else
         {
             eredmeny = "Játékos nyert!"
+            kiiras.innerHTML = eredmeny;
         }
     }
     else
@@ -114,26 +122,47 @@ function jatszas(elem){
         if(gepvalasztas == "ollo")
         {
             eredmeny = "Döntetlen!"
+            kiiras.innerHTML = eredmeny;
         }
         else if(gepvalasztas == "ko")
         {
             eredmeny = "Gép nyert!"
+            kiiras.innerHTML = eredmeny;
         }
         else
         {
             eredmeny = "Játékos nyert!"
+            kiiras.innerHTML = eredmeny;
         }
     }
 
     if (eredmeny == "Játékos nyert!"){
         jatekospontok++
         tepontid.innerHTML = jatekospontok
+        if(jatekospontok == 10){
+            document.querySelector(".nyert").style.display = "block";
+            kinyertuz.innerHTML = `${globaljatekos1} nyert! Szeretné újrakezdeni?`
+        }
     }
     else if(eredmeny == "Gép nyert!"){
         geppontok++
         geppontid.innerHTML= geppontok
+        if(geppontok == 10){
+            document.querySelector(".nyert").style.display = "block";
+            kinyertuz.innerHTML = `${globaljatekos2} nyert! Szeretné újrakezdeni?`
+        }
     }
+
 
     console.log(`Játékos választás: ${elem}, gép választása: ${gepvalasztas}`)
     console.log(`Játékospontok: ${jatekospontok}, Géppontok: ${geppontok}`)
+}
+function ujJatek() {
+    document.querySelector(".nyert").style.display = "none";
+    jatekospontok = 0;
+    geppontok = 0;
+    document.getElementById("teidpont").innerHTML = 0;
+    document.getElementById("gepidpont").innerHTML = 0;
+    document.getElementById("eredmeny").innerHTML = "Eredmény:";
+    
 }

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="urlap">
+    <div class="urlap" id="urlapid">
     <fieldset>
         <legend>Bejelentkezés</legend>
         
@@ -25,6 +25,8 @@
     </fieldset>
     </div>
 
+    <p id="hibap"></p>
+
     <div class="oldal">
         <h1>Kő-Papír-Olló</h1>
         <h2>Válassz</h2>
@@ -35,11 +37,16 @@
         </div>
         <h2>Gép választ</h2>
         <img src="ollo.png" id="gepvalasztasid" alt="Olló">
-        <h1>Eredmény: Te nyertél!</h1>
+        <h1 id="eredmeny">Eredmény:</h1>
         <h3 id="jatek1name">Te pontod</h3>
         <h3 id="teidpont">0</h3>
         <h3 id="jatek2name">Gép pontja</h3>
         <h3 id="gepidpont">0</h3>
+
+        <div class="nyert">
+            <p id="kinyert"></p>
+            <button onclick="ujJatek()">Új játék</button>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
