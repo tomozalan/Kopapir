@@ -45,7 +45,7 @@ function ellenorzes() {
     } else {
 
         hibauz.innerHTML =
-            "A név minimum 8 és max. 20 betűből állhat!";
+            "A név minimum 8 és max. 20 betűből állhat, és csak betűket tartalmazhat";
 
     }
 }
