@@ -126,7 +126,7 @@ function jatszas(elem){
         tepontid.innerHTML = jatekospontok
         if(jatekospontok == 10){
             document.querySelector(".nyert").style.display = "block";
-            document.getElementById(".eltunteto").style.display = "none";
+            document.querySelector(".eltunteto").style.display = "none";
             kinyertuz.innerHTML = `${globaljatekos1} nyert! Szeretné újrakezdeni?`
         }
     }
@@ -135,7 +135,7 @@ function jatszas(elem){
         geppontid.innerHTML= geppontok
         if(geppontok == 10){
             document.querySelector(".nyert").style.display = "block";
-                document.querySelector(".eltunteto").style.display = "none";
+            document.querySelector(".eltunteto").style.display = "none";
             kinyertuz.innerHTML = `${globaljatekos2} nyert! Szeretné újrakezdeni?`
         }
     }
