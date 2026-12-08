@@ -4,13 +4,65 @@ let geppontok = 0
 let globaljatekos1 = "";
 let globaljatekos2 = "";
 
+const nameid = document.getElementById("name").value;
+const emailid = document.getElementById("email").value;
+
+
 const hibauz = document.getElementById("hibap")
 const kinyertuz = document.getElementById("kinyert")
 
-function ellenorzes() {
+const felhasznalok = [
+        {
+            name : "superadmin",
+            email : "superadmin@admin.hu",
+            nyeresSzam : 0
+        },
+    ]
 
-    const nameid = document.getElementById("name").value;
-    const emailid = document.getElementById("email").value;
+function vanmar(arr, keys) {
+  const seen = new Set();
+
+  for (const item of arr) {
+    // Create a unique string signature from the target key values
+    const signature = keys.map(key => `${key}:${item[key]}`).join('|');
+
+    if (seen.has(signature)) {
+      return true; // Duplicate found
+    }
+    seen.add(signature);
+  }
+
+  return false; // No duplicates
+}
+
+function reg() {
+    let nevkarkaterek = /^[áéíóöőúüűa-zA-ZÁÉÍÓÖŐÚÜŰ]{8,20}$/;
+    let emailkarakterek = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (nevkarkaterek.test(nameid)) {
+        if (emailkarakterek.test(emailid)) {
+            
+            const nevFoglalt = felhasznalok.some(user => user.name === nameid);
+            const emailFoglalt = felhasznalok.some(user => user.email === emailid);
+
+            if (nevFoglalt) {
+                hibauz.innerHTML = `Már van felhasználó ezen néven`;
+            } else if (emailFoglalt) {
+                hibauz.innerHTML = `Már van felhasználó ezzel az e-mail címmel!`;
+            } else {
+                hibauz.innerHTML = `Sikeres regisztráció!`;
+                felhasznalok.push({ name: nameid, email: emailid, nyeresSzam: 0 });
+            }
+
+        } else {
+            hibauz.innerHTML = "A megadott email nem megfelelő formátumú!";
+        }
+    } else {
+        hibauz.innerHTML = "A név minimum 8 és max. 20 betűből állhat, és csak betűket tartalmazhat";
+    }
+}
+
+function ellenorzes() {
 
     const jatekos1 = document.getElementById("username1").value;
     const jatekos2 = document.getElementById("username2").value;
@@ -18,36 +70,21 @@ function ellenorzes() {
     let nevkarkaterek = /^[áéíóöőúüűa-zA-ZÁÉÍÓÖŐÚÜŰ]{8,20}$/;
     let emailkarakterek = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    //ide írd azt ami lecsekkolja hogy van-e már ilyen játékos
+    
+                hibauz.innerHTML =
+                    `Sikeres bejelentkezés! A te neved: ${jatekos1}, a gép neve ${jatekos2}`;
 
-    if (nevkarkaterek.test(nameid)) {
+                document.getElementById("jatek1name").innerHTML = jatekos1;
+                document.getElementById("jatek2name").innerHTML = jatekos2;
 
-        if (emailkarakterek.test(emailid)) {
+                document.getElementById("urlapid").style.display = "none";
+                document.querySelector(".oldal").style.display = "block";
 
-            hibauz.innerHTML =
-                `Sikeres bejelentkezés! A te neved: ${jatekos1}, a gép neve ${jatekos2}`;
+                globaljatekos1 = jatekos1;
+                globaljatekos2 = jatekos2;
 
-            document.getElementById("jatek1name").innerHTML = jatekos1;
-            document.getElementById("jatek2name").innerHTML = jatekos2;
-
-            document.getElementById("urlapid").style.display = "none";
-            document.querySelector(".oldal").style.display = "block";
-
-            globaljatekos1 = jatekos1;
-            globaljatekos2 = jatekos2;
-
-        } else {
-
-            hibauz.innerHTML =
-                "A megadott email nem megfelelő formátumú!";
-
-        }
-
-    } else {
-
-        hibauz.innerHTML =
-            "A név minimum 8 és max. 20 betűből állhat, és csak betűket tartalmazhat";
-
-    }
+        
 }
 
 
