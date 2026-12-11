@@ -40,7 +40,6 @@ function mentesLocalStorage() {
         const u = felhasznalok[i];
         szoveg += `${u.name}|${u.email}|${u.nyeresSzam}`;
 
-        // Add ";" between users, but not after the last one
         if (i < felhasznalok.length - 1) {
             szoveg += ";";
         }
